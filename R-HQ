@@ -1,17 +1,17 @@
-system identity set name=R-HQ
+/system identity set name=R-HQ
 
-ip address
+/ip address
 add address=10.0.12.1/30 interface=ether1
 add address=10.0.13.1/30 interface=ether2
 add address=192.168.10.1/24 interface=ether3
 
-routing ospf instance
+/routing ospf instance
 add name=ospf-v2 version=2 router-id=1.1.1.1
 
-routing ospf area
+/routing ospf area
 add name=backbone instance=ospf-v2 area-id=0.0.0.0
 
-routing ospf interface-template
+/routing ospf interface-template
 add interfaces=ether1 area=backbone cost=10 type=ptp
 add interfaces=ether2 area=backbone cost=50 type=ptp
 add interfaces=ether3 area=backbone passive=yes
